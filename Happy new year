@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>New Year Surprise 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+            max-width: 90%;
+            text-align: center;
+            animation: fadeIn 1.5s ease;
+            z-index: 2;
+        }
+
+        button {
+            font-size: 20px;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: white;
+            cursor: pointer;
+            animation: pulse 1.5s infinite;
+        }
+
+        #message {
+            display: none;
+            margin-top: 20px;
+            font-size: 17px;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .from {
+            margin-top: 15px;
+            font-size: 16px;
+            color: #ff4b2b;
+            font-weight: bold;
+        }
+
+        /* Falling hearts */
+        .heart {
+            position: absolute;
+            top: -10px;
+            font-size: 20px;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            from {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <button onclick="showMessage()">🌸 Tap Here 🌸</button>
+
+    <div id="message">
+        🎉✨ <b>Happy New Year, Tanyia Ji!</b> ✨🎉<br><br>
+
+        🙏 May Mata Rani bless you this year with  
+        🌼 happiness, 🌈 peace, and 🌟 full of joy 🌟<br><br>
+
+        💖 Thank you for being the best and most  
+        beautiful part of my life 💫<br><br>
+
+        😔 I’m truly sorry for hurting you  
+        and I always value you 💝
+
+        <div class="from">— From Rehan 💕</div>
+    </div>
+</div>
+
+<script>
+    function showMessage() {
+        document.getElementById("message").style.display = "block";
+        createHearts();
+    }
+
+    function createHearts() {
+        for (let i = 0; i < 20; i++) {
+            let heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+    }
+</script>
+
+</body>
+</html>
